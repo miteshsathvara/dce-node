@@ -1,4 +1,5 @@
 const { Sequelize } = require('sequelize');
+const mysql2 = require('mysql2');
 
 const sequelize = new Sequelize(
   'dce_exam',
@@ -8,6 +9,7 @@ const sequelize = new Sequelize(
     host: 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com',
     port: 4000,
     dialect: 'mysql',
+    dialectModule: mysql2,
     dialectOptions: {
       ssl: {
         minVersion: 'TLSv1.2',
