@@ -4,6 +4,20 @@ const app = express();
 app.use(cors());
 const cookieParser = require('cookie-parser');
 
+
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://dce-node.vercel.app",
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 // parse requests of content-type - application/json
 app.use(express.json());
 
@@ -21,7 +35,7 @@ require('./app/routes/user.routes')(app);
 
 // simple route
 app.get("/", (req, res) => {
-  res.json({ message: "Welcome to bezkoder application." });
+  res.json({ message: "Welcome to dce application." });
 });
 
 // set port, listen for requests
